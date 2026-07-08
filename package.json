@@ -1,0 +1,30 @@
+{
+  "name": "reliefchain",
+  "version": "1.0.0",
+  "description": "**Team:** The Build Guild",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hackforge-2026/The-Build-Guild.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Hackforge-2026/The-Build-Guild/issues"
+  },
+  "homepage": "https://github.com/Hackforge-2026/The-Build-Guild#readme",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "hardhat": "^2.28.6"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "@openzeppelin/contracts-upgradeable": "^5.6.1",
+    "dotenv": "^17.4.0"
+  }
+}

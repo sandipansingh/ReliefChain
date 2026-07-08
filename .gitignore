@@ -1,0 +1,23 @@
+node_modules/
+
+# Hardhat build artifacts
+artifacts/
+cache/
+typechain-types/
+
+# Coverage reports
+coverage/
+coverage.json
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Deployment logs
+deployments/localhost/
+ignition/deployments/
+
+# OS files
+.DS_Store
+Thumbs.db

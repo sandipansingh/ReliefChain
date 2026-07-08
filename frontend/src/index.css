@@ -1,0 +1,338 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens for light theme */
+:root {
+  --color-void: 244 246 248;
+  --color-deep: 236 240 245;
+  --color-surface: 255 255 255;
+  --color-raised: 248 250 252;
+  --color-border: 226 232 240;
+  --color-border-bright: 203 213 225;
+  --color-amber: 217 119 6;
+  --color-amber-dim: 180 83 9;
+  --color-ember: 220 38 38;
+  --color-cyan: 8 145 178;
+  --color-cyan-dim: 14 116 144;
+  --color-success: 22 163 74;
+  --color-violet: 124 58 237;
+  --color-text: 15 23 42;
+  --color-text-muted: 71 85 105;
+  --color-text-dim: 100 116 139;
+  --chart-grid: 203 213 225;
+  --shadow-surface: 0 14px 36px rgba(15, 23, 42, 0.08);
+}
+
+/* Dark theme tokens */
+.dark {
+  --color-void: 4 8 15;
+  --color-deep: 10 16 32;
+  --color-surface: 17 24 39;
+  --color-raised: 26 36 54;
+  --color-border: 31 45 66;
+  --color-border-bright: 45 64 96;
+  --color-amber: 245 158 11;
+  --color-amber-dim: 217 119 6;
+  --color-ember: 239 68 68;
+  --color-cyan: 34 211 238;
+  --color-cyan-dim: 8 145 178;
+  --color-success: 34 197 94;
+  --color-violet: 139 92 246;
+  --color-text: 241 245 249;
+  --color-text-muted: 100 116 139;
+  --color-text-dim: 148 163 184;
+  --chart-grid: 31 45 66;
+  --shadow-surface: 0 18px 44px rgba(2, 6, 12, 0.52);
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: radial-gradient(
+      1200px 520px at 15% -15%,
+      rgb(var(--color-cyan) / 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 520px at 90% -25%,
+      rgb(var(--color-amber) / 0.08),
+      transparent 58%
+    ),
+    linear-gradient(180deg, rgb(var(--color-void)), rgb(var(--color-deep)));
+  color: rgb(var(--color-text));
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100dvh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ─── Typography ────────────────────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-deep));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-border-bright));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-text-muted));
+}
+
+/* ─── Selection ─────────────────────────────────────────────────────── */
+::selection {
+  background: rgb(var(--color-amber) / 0.25);
+  color: rgb(var(--color-amber));
+}
+
+/* ─── Grid background ───────────────────────────────────────────────── */
+.bg-grid {
+  background-image: linear-gradient(
+      rgb(var(--color-border) / 0.5) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgb(var(--color-border) / 0.5) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+}
+
+.bg-dots {
+  background-image: radial-gradient(
+    circle,
+    rgb(var(--color-border) / 0.7) 1.5px,
+    transparent 1.5px
+  );
+  background-size: 28px 28px;
+}
+
+/* ─── Glow effects ──────────────────────────────────────────────────── */
+.glow-amber {
+  box-shadow: 0 0 24px rgb(var(--color-amber) / 0.3),
+    0 0 4px rgb(var(--color-amber) / 0.2);
+}
+.glow-cyan {
+  box-shadow: 0 0 24px rgb(var(--color-cyan) / 0.3),
+    0 0 4px rgb(var(--color-cyan) / 0.2);
+}
+.glow-ember {
+  box-shadow: 0 0 24px rgb(var(--color-ember) / 0.3);
+}
+
+/* ─── Shimmer loading ───────────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-surface)) 25%,
+    rgb(var(--color-raised)) 50%,
+    rgb(var(--color-surface)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
+
+/* ─── Scanline overlay ──────────────────────────────────────────────── */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.04) 2px,
+    rgba(0, 0, 0, 0.04) 4px
+  );
+  pointer-events: none;
+}
+
+/* ─── Progress bar ──────────────────────────────────────────────────── */
+.progress-track {
+  height: 4px;
+  background: rgb(var(--color-raised));
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill-amber {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-amber-dim)),
+    rgb(var(--color-amber))
+  );
+  border-radius: 2px;
+  transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 0 8px rgb(var(--color-amber) / 0.5);
+}
+
+.progress-fill-cyan {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-cyan-dim)),
+    rgb(var(--color-cyan))
+  );
+  border-radius: 2px;
+  transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 0 8px rgb(var(--color-cyan) / 0.5);
+}
+
+/* ─── Status dot pulse ──────────────────────────────────────────────── */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.status-dot.live {
+  background: rgb(var(--color-success));
+  box-shadow: 0 0 0 0 rgb(var(--color-success) / 0.5);
+  animation: livePulse 2s ease-out infinite;
+}
+.status-dot.pending {
+  background: rgb(var(--color-amber));
+  box-shadow: 0 0 0 0 rgb(var(--color-amber) / 0.5);
+  animation: livePulse 2s ease-out infinite;
+}
+.status-dot.error {
+  background: rgb(var(--color-ember));
+}
+
+@keyframes livePulse {
+  0% {
+    box-shadow: 0 0 0 0 currentColor;
+    opacity: 1;
+  }
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+    opacity: 0.8;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* ─── Number counter transitions ────────────────────────────────────── */
+.counter-number {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ─── Card hover ────────────────────────────────────────────────────── */
+.card-hover {
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.card-hover:hover {
+  border-color: rgb(var(--color-border-bright));
+  box-shadow: var(--shadow-surface);
+  transform: translateY(-3px);
+}
+
+/* ─── Amber border accent ───────────────────────────────────────────── */
+.border-amber-accent {
+  border-left: 2px solid rgb(var(--color-amber));
+}
+
+/* ─── Focus rings ───────────────────────────────────────────────────── */
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(var(--color-surface)),
+    0 0 0 4px rgb(var(--color-amber) / 0.35);
+}
+
+/* ─── Vote bar ──────────────────────────────────────────────────────── */
+.vote-bar {
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgb(var(--color-raised));
+  display: flex;
+  gap: 2px;
+}
+
+/* Reusable page wrappers */
+.rc-page {
+  min-height: calc(100dvh - 3.5rem);
+  padding: clamp(2.2rem, 4.5vw, 3.4rem) 1rem 3.25rem;
+}
+
+.rc-container {
+  width: 100%;
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .rc-page {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Subtle fade-in utility for sections */
+.section-fade-in {
+  animation: sectionFadeIn 0.5s ease both;
+}
+
+@keyframes sectionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-fade-in,
+  .shimmer,
+  .status-dot.live,
+  .status-dot.pending {
+    animation: none !important;
+  }
+
+  .card-hover,
+  .progress-fill-amber,
+  .progress-fill-cyan {
+    transition: none !important;
+  }
+}
